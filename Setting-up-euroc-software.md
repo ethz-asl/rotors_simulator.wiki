@@ -12,4 +12,4 @@ Add this to your `~/.bashrc`:
 
 ## ROS hydro
 
-   sudo apt-get install ros-hydro-hector-sensors-gazebo -y
+    sudo apt-get install ros-hydro-hector-sensors-gazebo -y
