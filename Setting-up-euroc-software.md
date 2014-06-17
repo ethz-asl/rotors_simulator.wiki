@@ -12,4 +12,42 @@ Add this to your `~/.bashrc`:
 
 ## ROS hydro
 
+get IMU plugin
     sudo apt-get install ros-hydro-hector-sensors-gazebo -y
+
+download models:
+    cd ~/catkin_ws/src/euroc_simulator/mav_gazebo/models
+    wget http://gazebosim.org/models/dumpster/model.tar.gz
+    tar xvf model.tar.gz 
+    rm model.tar.gz 
+    wget http://gazebosim.org/models/asphalt_plane/model.tar.gz
+    tar xvf model.tar.gz 
+    rm model.tar.gz 
+    wget http://gazebosim.org/models/house_1/model.tar.gz
+    tar xvf model.tar.gz 
+    rm model.tar.gz 
+    wget http://gazebosim.org/models/house_2/model.tar.gz
+    tar xvf model.tar.gz 
+    rm model.tar.gz 
+    wget http://gazebosim.org/models/house_3/model.tar.gz
+    tar xvf model.tar.gz 
+    rm model.tar.gz 
+    wget http://gazebosim.org/models/fast_food/model.tar.gz
+    tar xvf model.tar.gz 
+    rm model.tar.gz 
+    wget http://gazebosim.org/models/drc_practice_yellow_parking_block/model.tar.gz
+    tar xvf model.tar.gz 
+    rm model.tar.gz 
+    wget http://gazebosim.org/models/drc_practice_ladder/model.tar.gz
+    tar xvf model.tar.gz 
+    rm model.tar.gz 
+    wget http://gazebosim.org/models/mud_box/model.tar.gz
+    tar xvf model.tar.gz 
+    rm model.tar.gz 
+    wget http://gazebosim.org/models/grey_wall/model.tar.gz
+    tar xvf model.tar.gz 
+    rm model.tar.gz 
+    wget http://gazebosim.org/models/gas_station/model.tar.gz
+    tar xvf model.tar.gz 
+    rm model.tar.gz 
+ 
