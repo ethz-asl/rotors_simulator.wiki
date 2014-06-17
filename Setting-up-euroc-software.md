@@ -13,9 +13,11 @@ Add this to your `~/.bashrc`:
 ## ROS hydro
 
 get IMU plugin
+
     sudo apt-get install ros-hydro-hector-sensors-gazebo -y
 
 download models:
+
     cd ~/catkin_ws/src/euroc_simulator/mav_gazebo/models
     wget http://gazebosim.org/models/dumpster/model.tar.gz
     tar xvf model.tar.gz 
