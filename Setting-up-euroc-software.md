@@ -52,4 +52,9 @@ download models:
     wget http://gazebosim.org/models/gas_station/model.tar.gz
     tar xvf model.tar.gz 
     rm model.tar.gz 
- 
+
+## ROS indigo
+
+I had to install the following packages (please verify)
+
+    sudo apt-get install ros-indigo-control-toolbox ros-indigo-octomap-ros ros-indigo-octomap-msgs ros-indigo-controller-manager ros-indigo-transmission-interface ros-indigo-joint-limits-interface
