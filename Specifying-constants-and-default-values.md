@@ -1,5 +1,5 @@
 # Constants
-Constants should be specified outside a class or struct in the header file with the following naming convention.
+Constants should be specified outside a class or struct in the **header** file with the following naming convention.
 
 ```C++
 ...
