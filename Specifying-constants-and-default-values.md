@@ -3,7 +3,7 @@ Constants should be specified outside a class or struct with the following namin
 
 ```C++
 ...
-#include "mav_gazebo_plugins/common.h"
+#include "some_include.h"
 
 namespace yourNamespace {
 // Constants should be prefixed with a k and written in camelCase
@@ -20,7 +20,7 @@ Default values should be constructed of constants initialized in the constructor
 
 ```C++
 ...
-#include "some_include"
+#include "some_include.h"
 
 namespace yourNamespace {
 // Constants should be prefixed with a k and written in camelCase
