@@ -6,7 +6,7 @@ Constants should be specified outside a class or struct in the **header** file w
 #include "some_include.h"
 
 namespace yourNamespace {
-// Constants should be prefixed with a k and written in camelCase
+// Constants should be prefixed with a k and written in camelCase.
 static constexpr double kSomeConstant = 0.00135;
 ...
 struct SomeStruct {};
@@ -23,16 +23,16 @@ Default values should be constructed of constants initialized in the constructor
 #include "some_include.h"
 
 namespace yourNamespace {
-// Constants should be prefixed with a k and written in camelCase
+// Constants should be prefixed with a k and written in camelCase.
 static constexpr double kSomeConstant = 0.001;
-// Default Values should be prefixed with kDefault and also written in camelCase
+// Default values should be prefixed with kDefault and also written in camelCase.
 static constexpr double kDefaultYourVariableName = 0.002;
 ...
 class SomeClass {
   double your_variable_name_;
   ...
  public:
-  // Member initialization with default values 
+  // Member initialization with default values.
   SomeClass() 
       : your_variable_name_(kDefaultYourVariableName), 
         ... {}
