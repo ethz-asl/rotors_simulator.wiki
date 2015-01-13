@@ -1,5 +1,5 @@
-* Linux (on VM): Ubuntu 12.04 32 Bit
+* Linux: Ubuntu 14.04 64 Bit
 
-* Gazebo: tbd
+* Gazebo: 2.2.3 (comes with ROS Indigo if desktop-full gets installed (`sudo apt-get install ros-indigo-desktop-full`)
 
-* ROS: Hydro
+* ROS: Indigo
