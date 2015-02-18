@@ -1,4 +1,5 @@
 # Gazebo
+## Installation
 Gazebo version 2.2.3 gets directly installed with the `ros-indigo-desktop-full` package.
 If you want a more recent version you can install it directly according to the documentation on:
 
@@ -9,7 +10,7 @@ and for the ros binding:
 http://gazebosim.org/tutorials/?tut=ros_wrapper_versions#UsingaspecificGazeboversionwithROS
 
 
-# Check if installation succeeded
+## Check if installation succeeded
 
 In the first terminal start the roscore:
 
