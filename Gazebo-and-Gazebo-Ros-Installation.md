@@ -1,18 +1,12 @@
 # Gazebo
-The instructions for the installation of Gazebo can be found here:
+Gazebo version 2.2.3 gets directly installed with the `ros-indigo-desktop-full` package.
+If you want a more recent version you can install it directly according to the documentation on:
 
-http://gazebosim.org/wiki/2.0/install
+http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install
 
+and for the ros binding:
 
-# Gazebo-Ros
-For now, the Gazebo-Ros support for Gazebo version >2.0 is only supported if you compile the gazebo-ros packages.
-
-You can either compile `ros-desktop-full` see
-http://wiki.ros.org/hydro/Installation/Source
-
-or then only the `gazebo-ros-pkgs` as described here:
-
-http://gazebosim.org/wiki/Install/Gazebo_and_ROS
+http://gazebosim.org/tutorials/?tut=ros_wrapper_versions#UsingaspecificGazeboversionwithROS
 
 
 # Check if installation succeeded
