@@ -1,3 +1,5 @@
+This is a basic installation setup, including the `indigo`-version of Gazebo (2.2.3), if you want a newer version please refer to [this](https://github.com/ethz-asl/rotors_simulator/wiki/Gazebo-and-Gazebo-Ros-Installation) installation guide of specific Gazebo versions with the suiting ros-bindings.
+
 1. Install and initialize ROS indigo desktop full, additional ROS packages, catkin-tools, and wstool:
 
   ```
