@@ -2,7 +2,7 @@ This tutorial describes how to convert point cloud files to meshes that can be l
 
 ***
 
-<img src="http://meshlab.sourceforge.net/images/icons/eye_cropped.png" height="105" align="right" /> 
+<img src="http://meshlab.sourceforge.net/images/icons/eye_cropped.png" height="115" align="right" /> 
 
 You will need to download MeshLab for your operating system. At the time of writing, the most recent stable version is [v1.3.3](http://sourceforge.net/projects/meshlab/files/meshlab/MeshLab%20v1.3.3/). This version has some known bugs - for example, there is a crashing issue with the 'Selection' tool for Intel graphics cards. If v1.3.3 is too buggy on your platform, you might consider downloading the [v1.3.4 BETA](http://sourceforge.net/projects/meshlab/files/meshlab-devel/) or trying another operating system. Generally, MeshLab is an open-source software prone to unexpected crashes, so remember to **save your work regularly**.
 
