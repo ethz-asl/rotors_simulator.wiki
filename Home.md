@@ -1,3 +1,5 @@
+# RotorS Simulator
+
 Welcome to the RotorS simulator wiki!
 
 ![RotorS simulation](https://github.com/ethz-asl/rotors_simulator/wiki/img/simulation.png)
