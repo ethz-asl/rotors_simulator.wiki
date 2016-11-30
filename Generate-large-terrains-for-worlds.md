@@ -5,7 +5,7 @@ To create a heightmap you need to provide a gray-scale image as in input. The da
 
 1. It must be a square image
 
-2. The sides must be of size `n^2 + 1` (the size of 129 seems to be most commonly used)
+2. The sides must be of size `2^n + 1` (the size of 129 seems to be most commonly used)
 
 Once such image is available, the following geometry tag can be used for collision and visual elements of your terrain, specifying the path to the image, size of the heightmap, and the position of heightmap's center relative to Gazebo's coordinate frame:
 
