@@ -1,3 +1,7 @@
+
+![RotorS Fixed-Wing Setup](https://github.com/ethz-asl/rotors_simulator/wiki/img/fw_rotors.png)
+
+
 Getting the fixed-wing HIL simulation framework to run
 ======================================================
 You'll need to install and configure a few things until the framework is running correctly. Here's a description of the steps on Linux Ubuntu 14.04, running on a Lenovo computer.
