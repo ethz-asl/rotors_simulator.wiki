@@ -78,7 +78,7 @@ Installation Instructions
  **Note**: if you want to build and use the `gazebo_mavlink_interface` plugin (which you will have to do for HIL simulation with a Pixhawk) you have to get MAVROS: <br>
 ASL-internal: `git clone git@github.com:ethz-asl/fw_mavros.git` (99e4dad)<br>
 External: `git clone -b indigo-devel git@github.com:mavlink/mavros.git` (b307c64)
-and MAVLINK: `git clone -b debian/kinetic git@github.com:mavlink/mavlink-gbp-release.git` (0ce4dea) <br>
+and MAVLINK: `git clone -b debian/kinetic/mavlink git@github.com:mavlink/mavlink-gbp-release.git` (0ce4dea) <br>
 
  4. ROS Indigo hosts the 2.x version of Gazebo. This simulation works using at least the 5.x version of Gazebo (more recent versions are less stable). The OSRF repository provides -gazebo5- versions of ROS/Indigo gazebo wrappers (gazebo5_ros_pkgs) which are built on top of the gazebo5 package. To use Gazebo 5.x with ROS Indigo:
  ```
