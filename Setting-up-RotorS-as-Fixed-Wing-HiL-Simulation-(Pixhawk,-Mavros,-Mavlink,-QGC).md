@@ -92,7 +92,7 @@ and MAVLINK: `git clone -b debian/kinetic/mavlink git@github.com:mavlink/mavlink
  ```
  cd ~/catkin_ws/
  catkin init  # If you haven't done this before.
- catkin build
+catkin build mavros --cmake-args -DCMAKE_BUILD_TYPE=Release -DMAVLINK_DIALECT=ASLUAV
  ```
 
 
