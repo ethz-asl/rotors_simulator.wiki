@@ -63,7 +63,7 @@ Installation Instructions
  wstool init
  ```
  > **Note** for setups with multiple workspaces please refer to the official documentation at http://docs.ros.org/independent/api/rosinstall/html/ by replacing `rosws` by `wstool`.
- 3. Get the simulator and additional dependencies
+ 3. Get the simulator and additional dependencies (you might need access rights to some of the ASL repositories):
 
  ```
  cd ~/catkin_ws/src
@@ -75,9 +75,9 @@ Installation Instructions
     wstool set --git local_repo_name git@github.com:organization/repo_name.git
     ```
 
- **Note**: if you want to build and use the `gazebo_mavlink_interface` plugin (which you will have to do for HIL simulation with a Pixhawk) you have to get MAVROS: <br>
+   **Note**: if you want to build and use the `gazebo_mavlink_interface` plugin (which you will have to do for HIL simulation with a Pixhawk) you have to get MAVROS and MAVLINK as additional dependencies: <br>
 ASL-internal: `git clone git@github.com:ethz-asl/fw_mavros.git` (99e4dad)<br>
-External: `git clone -b indigo-devel git@github.com:mavlink/mavros.git` (b307c64)
+External: `git clone -b indigo-devel git@github.com:mavlink/mavros.git` (b307c64)<br>
 and MAVLINK: `git clone -b debian/kinetic/mavlink git@github.com:mavlink/mavlink-gbp-release.git` (0ce4dea) <br>
 
  4. ROS Indigo hosts the 2.x version of Gazebo. This simulation works using at least the 5.x version of Gazebo (more recent versions are less stable). The OSRF repository provides -gazebo5- versions of ROS/Indigo gazebo wrappers (gazebo5_ros_pkgs) which are built on top of the gazebo5 package. To use Gazebo 5.x with ROS Indigo:
@@ -92,14 +92,14 @@ and MAVLINK: `git clone -b debian/kinetic/mavlink git@github.com:mavlink/mavlink
  ```
  cd ~/catkin_ws/
  catkin init  # If you haven't done this before.
-catkin build mavros --cmake-args -DCMAKE_BUILD_TYPE=Release -DMAVLINK_DIALECT=ASLUAV
+ catkin build mavros --cmake-args -DCMAKE_BUILD_TYPE=Release -DMAVLINK_DIALECT=ASLUAV
  ```
+ > **Note**: You might need to add additional packages as stated by error messages during build (e.g., ros-indigo-control-toolbox, etc.).
 
-
- > **Note**: don't forget to switch the rotors_simulator package to the branch you wish (for example feature/fixed_wing_sim) before building, using
+ > **Note**: don't forget to switch the rotors_simulator package (or any other package) to the branch you wish before building, using
    ```
    cd ~/catkin_ws/src/rotors_simulator
-   git checkout feature/fixed_wing_sim
+   git checkout <branch_name>
    ```
 
  6. Add sourcing to your `.bashrc` file
@@ -111,12 +111,12 @@ catkin build mavros --cmake-args -DCMAKE_BUILD_TYPE=Release -DMAVLINK_DIALECT=AS
 
  7. Keyboard and joystick usage should already be working (good way to check whether everything has been installed properly). Install QGroundControl and set up your Pixhawk properly before using the HIL simulation.
 
- 8.  > **Note** If you shall ever need to reinstall everything again, make sure to uninstall gazebo 5 first (as a new ROS installation will not be compatible with gazebo 5), and to reinstall SDF libraries :
+ 8.  Reinstallation: if you shall ever need to reinstall everything again, make sure to uninstall Gazebo 5 first (as a new ROS installation will not be compatible with Gazebo 5), and to reinstall SDF libraries :
   ```
   sudo apt-get remove gazebo*
   sudo apt-get install libsdformat1
   ```
-  You can then follow the installation instructions from the beginning again.
+   You can then follow the installation instructions from the beginning again.
 
 Fixed-wing Aircraft Usage
 -------------------------
