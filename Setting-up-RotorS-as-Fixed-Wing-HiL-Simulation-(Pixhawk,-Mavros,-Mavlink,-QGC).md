@@ -128,7 +128,7 @@ Launch the simulator with a fixed-wing model, in our case, the Techpod model in 
 roslaunch rotors_gazebo fixed_wing_keyboard_teleop.launch uav_name:=techpod world_name:=uetliberg
 ```
 Unpause the physics (play button at the bottom of the gazebo window), and click on the terminal again. You can now pilot using w,a,d and the keyboard arrows.
- > **Note** You can also load your own worlds if wished. The aircraft spawn position should be adjusted as needed in the launch file.
+ > **Note**: You can also load your own worlds if wished. The aircraft spawn position should be adjusted as needed in the launch file.
 
 #### Usage with a joystick
 
@@ -168,7 +168,7 @@ Depending on the type of the joystick and the personal preference for operation,
 
  8. At this point, the aircraft will move in accordance with the HIL_CONTROLS messages coming from the autopilot. It can be operated in a manual mode via a remote control communicating directly with the PX4.
 
-  > **Note** If for some reason the commands are not passed on to the simulation, try loading, setting and writing the correct parameters for the aircraft using QGC.
+  > **Note**: If for some reason the commands are not passed on to the simulation, try loading, setting and writing the correct parameters for the aircraft using QGC.
 
 QGroundControl
 ==============
@@ -200,7 +200,7 @@ Installation Instructions
  3. With QT Creator, open the project qgroundcontrol.pro located in fw_qgc, and make sure to select QT 5.5.1 GCC 64bit before clicking 'Configure project'. Before building and running, switch to 'Release' mode (and not 'Debug').
  Once it is finished, a new folder should have appeared, named 'build-qgroundcontrol-Desktop_Qt_5_5_1_GCC_64bit-Release' or something similar. In the 'release' subfolder, double-click qgroundcontrol to open it. You can lock it to the launcher for more convenience in the future (if no icon present, you can set it manually by updating the path to it in ~/.local/share/applications/qgroundcontrol.desktop).
 
-  > **Note** If something does not work, try reinstalling Qt but this time running the installer with root privileges. To do so, after having made the installed executable, execute it with
+  > **Note**: If something does not work, try reinstalling Qt but this time running the installer with root privileges. To do so, after having made the installed executable, execute it with
     ```
     sudo ./qt-unified-linux-x64-2.0.3-1-online.run
     ```
@@ -234,7 +234,7 @@ Setup process
  ```
  http://dev.px4.io/starting-installing-linux.html
  ```
- > **Note** Installing Ninja is not a bad idea.
+ > **Note**: Installing Ninja is not a bad idea.
 
  The actual flashing process is similar to that described in
  ```
@@ -242,7 +242,7 @@ Setup process
  ```
  The difference is that we are using our own firmware, not the standard PX4 Firmware. The relevant directory is therefore 'fw_px4' instead of 'Firmware', and the firmware version is 'px4fmu-v2_asl'.
 
-  > **Note** If 'make' does not yield the expected results (i.e., if 'make px4fmu-v2_asl' does not produce a successful run) and errors arise (ENOTSUP in my case), you might need to install GCC 4.9 manually as indicated in the toolchain installation, restart your computer and try flashing again.
+  > **Note**: If 'make' does not yield the expected results (i.e., if 'make px4fmu-v2_asl' does not produce a successful run) and errors arise (ENOTSUP in my case), you might need to install GCC 4.9 manually as indicated in the toolchain installation, restart your computer and try flashing again.
 
   4. Connect the Pixhawk. The program 'screen' allows one to view the Pixhawk console (NuttShell) in the terminal, and to see the boot process, etc. It is very useful to monitor what happens with the Pixhawk. To install it, type the following in a terminal:
   ```
@@ -253,3 +253,5 @@ Setup process
   screen <PX4_serial_address> 57600 8N1
   ```
   Where 'PX4_serial_address' is the device port on which the serial cable of the device is connected (for example, /dev/ttyUSB0) and the baud rate of 57600 is used. Then plug in the microUSB. You should see the booting process on the console. Then plug in TELEM1, and your Pixhawk is ready to use.
+
+   > **Note**: To close the console, use the combination `Ctrl + A`, `Shift+K` and then `y/n` or simply disconnect the Pixhawk. If you want to scroll in the console (for example to see the booting process), press `Ctrl + A` and then `Esc`. Press `Esc` again to go back to normal mode.
