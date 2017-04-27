@@ -25,11 +25,12 @@ Installation Instructions
 
  ```
  mkdir -p ~/catkin_ws/src
- cd ~/catkin_ws/src
+ cd ~/catkin_ws/
  catkin init  # initialize your catkin workspace
  catkin config --merge-devel # Necessary for catkin_tools >= 0.4.
  catkin config --extend /opt/ros/indigo
  catkin config --cmake-args -DCMAKE_BUILD_TYPE=Release
+ cd src
  wstool init
  ```
  > **Note** for setups with multiple workspaces please refer to the official documentation at http://docs.ros.org/independent/api/rosinstall/html/ by replacing `rosws` by `wstool`.
