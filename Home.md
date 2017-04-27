@@ -25,5 +25,5 @@ If you are using this simulator within the research for your publication, please
 * [Gazebo Topic Naming Conventions](https://github.com/ethz-asl/rotors_simulator/wiki/Gazebo-Topic-Naming-Conventions)
 * [ROS Interface Plugin](https://github.com/ethz-asl/rotors_simulator/wiki/ROS-Interface-Plugin)
 
-* If you want to contribute, please note our styleguides: [include order](https://github.com/ethz-asl/rotors_simulator/wiki/Include-ordering-in-cpp-and-header-files) and [constants and default values](https://github.com/ethz-asl/rotors_simulator/wiki/Specifying-constants-and-default-values) and in general we follow the [google C++ style guide](https://google.github.io/styleguide/cppguide.html)
+* If you want to contribute, please note our styleguides: [include order](https://github.com/ethz-asl/rotors_simulator/wiki/Include-ordering-in-cpp-and-header-files) and [constants and default values](https://github.com/ethz-asl/rotors_simulator/wiki/Specifying-constants-and-default-values) and in general we follow the [google C++ style guide](https://google.github.io/styleguide/cppguide.html), package versions should be identical throughout this repo, see [here](https://github.com/ethz-asl/rotors_simulator/wiki/Package-Versioning).
 
