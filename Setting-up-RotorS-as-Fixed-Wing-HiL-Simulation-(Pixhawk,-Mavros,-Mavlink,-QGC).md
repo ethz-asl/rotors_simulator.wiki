@@ -196,7 +196,8 @@ The Developer's guide for the PX4 can be found at dev.px4.io. It provides a lot 
 Setup process
 -------------
 
-  1. Write needed booting files onto the SD card: 'etc' folder containing 'rc.txt' as well as a 'telem_config' subfolder with 'telem0.txt' and 'telem1.txt' files; 'dataman' file; and 'params' file. In 'rc.txt', make sure that the value of 'set HIL' is 'yes', on line 10. Various log files and folders will appear when using the Pixhawk later on. They can be used for debugging.
+  1. Write needed startup scripts onto the SD card: 'etc' folder containing 'rc.txt' as well as a 'telem_config' subfolder with 'telem0.txt' and 'telem1.txt' files. In 'rc.txt', make sure that the value of 'set HIL' is 'yes', on line 10. 'dataman' file and 'params' file will appear when connecting the autpilot to MAVROS for the first time and setting it up with QGC.
+ > **Note**: Various log files and folders will also appear when using the Pixhawk, which can be used for debugging. It is advised to delete them from time to time to keep the SD card clean.
 
   2. Get the correct version of the firmware from the ASL GitHub:
  ```
