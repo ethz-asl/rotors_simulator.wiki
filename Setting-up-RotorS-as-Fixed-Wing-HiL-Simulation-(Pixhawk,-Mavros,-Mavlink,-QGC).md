@@ -21,7 +21,7 @@ Installation Instructions
  rosdep update
  source /opt/ros/indigo/setup.bash
  ```
- 2. If you don't have ROS workspace yet you can do so by
+ 2. If you do not have a ROS workspace yet you can set up one with
 
  ```
  mkdir -p ~/catkin_ws/src
@@ -33,12 +33,12 @@ Installation Instructions
  cd src
  wstool init
  ```
- > **Note** for setups with multiple workspaces please refer to the official documentation at http://docs.ros.org/independent/api/rosinstall/html/ by replacing `rosws` by `wstool`.
- 3. Get the simulator and additional dependencies (you might need access rights to some of the ASL repositories):
+ > **Note**: for setups with multiple workspaces please refer to the official documentation at http://docs.ros.org/independent/api/rosinstall/html/ by replacing `rosws` by `wstool`.
+ 3. Get the simulator and additional dependencies:
 
  ```
  cd ~/catkin_ws/src
- git clone git@github.com:ethz-asl/rotors_simulator.git
+ git clone -b <branch_name> git@github.com:ethz-asl/rotors_simulator.git
  git clone git@github.com:ethz-asl/mav_comm.git
  ```
   > **Note**: if you want to use `wstool` you can replace the above commands with
@@ -50,6 +50,8 @@ Installation Instructions
 ASL-internal: `git clone git@github.com:ethz-asl/fw_mavros.git` (99e4dad)<br>
 External: `git clone -b indigo-devel git@github.com:mavlink/mavros.git` (b307c64)<br>
 and MAVLINK: `git clone -b debian/kinetic/mavlink git@github.com:mavlink/mavlink-gbp-release.git` (0ce4dea) <br>
+
+   **Note**: if you are unable to clone repositories with the above commands, you might need to set up an SSH key and add it to your GitHub account (https://help.github.com/articles/connecting-to-github-with-ssh/). Also, check that you have been given the access rights to all ASL repositories.
 
  4. ROS Indigo hosts the 2.x version of Gazebo. This simulation works using at least the 5.x version of Gazebo (more recent versions are less stable). The OSRF repository provides -gazebo5- versions of ROS/Indigo gazebo wrappers (gazebo5_ros_pkgs) which are built on top of the gazebo5 package. To use Gazebo 5.x with ROS Indigo:
  ```
@@ -64,21 +66,19 @@ and MAVLINK: `git clone -b debian/kinetic/mavlink git@github.com:mavlink/mavlink
  cd ~/catkin_ws/
  catkin init  # If you haven't done this before.
  catkin build mavros --cmake-args -DCMAKE_BUILD_TYPE=Release -DMAVLINK_DIALECT=ASLUAV
+ catkin build
  ```
- > **Note**: You might need to add additional packages as stated by error messages during build (e.g., ros-indigo-control-toolbox, etc.).
+ > **Note**: You might need to add additional packages as stated by error messages during build (e.g., future (```sudo apt-get install python-pip``` and ```sudo pip install future```), control_toolbox-config.cmake (```sudo apt-get install ros-indigo-control-toolbox```)).
 
- > **Note**: don't forget to switch the rotors_simulator package (or any other package) to the branch you wish before building, using
-   ```
-   cd ~/catkin_ws/src/rotors_simulator
-   git checkout <branch_name>
-   ```
+ > **Note**: if switching a package to another branch, don't forget to re-build it!
 
- 6. Add sourcing to your `.bashrc` file
+ 6. Eventually, add sourcing to your `.bashrc` file
 
  ```
  echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
  source ~/.bashrc
  ```
+   Else, do not forget to source this workspace with ```source ~/catkin_ws/devel/setub.bash``` whenever working with it.
 
  7. Keyboard and joystick usage should already be working (good way to check whether everything has been installed properly). Install QGroundControl and set up your Pixhawk properly before using the HIL simulation.
 
@@ -156,25 +156,29 @@ Installation Instructions
  git submodule init
  git submodule update
  ```
+ > **Note**: At the time of writing, fw_qgc master was on commit a4356bb.
 
  2. Then, install Qt 5.5.1 to build the source code. Download the unified installer from https://www.qt.io/download-open-source/ and make it executable using :
  ```
  chmod +x qt-unified-linux-x64-2.0.3-1-online.run
  ```
-
- Double-click on it and follow the installation instructions. Make sure to select the correct version (5.5). Additionally, you will need the SDL1.2 library, which can be downloaded with:
-
+Launch the installer with root privileges:
+ ```
+ sudo ./qt-unified-linux-x64-2.0.3-1-online.run
+ ``` 
+ and follow the installation instructions. Make sure to select the correct version (5.5). Additionally, you will need the SDL1.2 and SDL2 libraries, which can be downloaded with:
  ```
  sudo apt-get install libsdl1.2-dev
+ sudo apt-get install libsdl2-dev
  ```
-
  3. With QT Creator, open the project qgroundcontrol.pro located in fw_qgc, and make sure to select QT 5.5.1 GCC 64bit before clicking 'Configure project'. Before building and running, switch to 'Release' mode (and not 'Debug').
  Once it is finished, a new folder should have appeared, named 'build-qgroundcontrol-Desktop_Qt_5_5_1_GCC_64bit-Release' or something similar. In the 'release' subfolder, double-click qgroundcontrol to open it. You can lock it to the launcher for more convenience in the future (if no icon present, you can set it manually by updating the path to it in ~/.local/share/applications/qgroundcontrol.desktop).
 
-  > **Note**: If something does not work, try reinstalling Qt but this time running the installer with root privileges. To do so, after having made the installed executable, execute it with
-    ```
-    sudo ./qt-unified-linux-x64-2.0.3-1-online.run
-    ```
+ 4. Set the correct user permissions to access serial devices. You should also remove modemmanager since it also interferes. Execute the following commands to fix these issues:
+ ```
+ sudo usermod -a -G dialout $USER
+ sudo apt-get remove modemmanager
+ ```
 
 Configuration
 -------------
