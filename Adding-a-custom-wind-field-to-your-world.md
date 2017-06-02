@@ -75,7 +75,7 @@ Here is an example of the plugin macro to be added in the base file, containing 
   wind_gust_start="0.0"
   wind_gust_force_mean="0.0"
   wind_speed_mean="5.0"
-  custom_static_wind_field="true"
+  use_custom_static_wind_field="true"
   custom_wind_field_path="$(find rotors_gazebo)/models/hemicyl/wind_field_hemicyl.txt">
 </xacro:wind_plugin_macro>
 ```
