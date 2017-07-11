@@ -34,3 +34,11 @@ To test if everything is working properly, run the command below and verify that
     rosrun rotors_joy_interface key_joystick.py
 
 Once everything is working properly, the cloned Python-uinput repo can be removed.
+
+### Install ROS joystick package
+
+Depending on your ROS configuration, you might have to install the joystick package:
+
+    sudo apt-get install ros-kinetic-joy
+
+Where 'kinetic' would be changed to your distribution of ROS if different
