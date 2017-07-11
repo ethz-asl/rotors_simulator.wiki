@@ -42,3 +42,11 @@ Depending on your ROS configuration, you might have to install the joystick pack
     sudo apt-get install ros-kinetic-joy
 
 Where 'kinetic' would be changed to your distribution of ROS if different
+
+### Running RotorS with virtual joystick
+
+Once all the components are installed and configured, run the following launch file to use RotorS with the virtual joystick:
+
+    roslaunch rotors_gazebo mav_with_keyboard.launch
+
+You might have to un-pause the simulation to be able to fly.
