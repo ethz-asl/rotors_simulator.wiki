@@ -20,7 +20,16 @@ Next, we need to allow programs access to the uinput device:
     cd udev-rules
     sudo cp 40-uinput.rules /etc/udev/rules.d
 
-You might have to restart the machine for the new permissions to take effect. To test if everything is working properly, run the command below and verify that the virtual keyboard joystick GUI is running, with bars for throttle/roll/pitch/yaw, and responds to keyboard strokes when active:
+You might have to restart the machine for the new permissions to take effect.
+
+If this alone does not solve the permissions issue you might have to add your user account to the uinput group:
+
+    sudo addgroup uinput
+    sudo adduser $USER uinput
+
+Once again, restart the machine for the new permissions to take effect.
+
+To test if everything is working properly, run the command below and verify that the virtual keyboard joystick GUI is running, with bars for throttle/roll/pitch/yaw, and responds to keyboard strokes when active:
 
     rosrun rotors_joy_interface key_joystick.py
 
