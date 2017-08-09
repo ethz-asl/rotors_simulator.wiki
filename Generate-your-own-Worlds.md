@@ -1,4 +1,4 @@
-# Generate your own Worlds
+## How to generate your own worlds
 
 There are several ways to generate your own worlds:
 * generate worlds by using [heightmaps](https://github.com/ethz-asl/rotors_simulator/wiki/Generate-large-terrains-for-worlds), or
