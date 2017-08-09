@@ -20,4 +20,4 @@ It should be placed somewhere within the `<world>` tags:
   </world>
 </sdf>
 ```
-You can generate octomaps from your worlds as described [here](https://github.com/ethz-asl/rotors_simulator/wiki/Generate-an-octomap-from-your-world). To add custom wind fields you also have to add a world plugin, as described [here](https://github.com/ethz-asl/rotors_simulator/wiki/Adding-a-custom-wind-field-to-your-world).
+You can additionally [generate octomaps from your worlds](https://github.com/ethz-asl/rotors_simulator/wiki/Generate-an-octomap-from-your-world) or [add custom wind fields](https://github.com/ethz-asl/rotors_simulator/wiki/Adding-a-custom-wind-field-to-your-world) to your world.
