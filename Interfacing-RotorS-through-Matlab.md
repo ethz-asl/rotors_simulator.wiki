@@ -13,3 +13,6 @@ Robotics System Toolbox supports C++ code generation, enabling you to generate a
 ## Sending Commands through Matlab
 
 ## Example Controller
+
+## Contributors
+* [Giuseppe Silano](https://github.com/gsilano)
