@@ -3,6 +3,8 @@
 This wiki section explains how to to use the MathWorks Robotics System Toolbox (RST) to build-up a Software-in-the-loop (SITL) architecture in which Simulink schemes of control loops (defined in earlier designing phase) are reused and interfaced to Gazebo in order to simulate the detailed aircraft physical model.
 The wiki pages is extracted from the ROS package [**CrazyS**](https://github.com/gsilano/CrazyS): an extension of RotorS, aimed to modeling, developing and integrating the **Crazyflie 2.0**. The entire procedure is completely indipendent by the use case, but CrazyS has been used to save time in the writing.
 
+The wiki page
+
 ## Motivations
 
 The SITL infrastructure allows in a few steps to compare the results obtained from the interaction between Simulink schemes (controller) and Gazebo (physics) with the outcomes of the system completely implemented in Matlab/Simulink (both physical model and controller). In this way, implementation details like controller discretization, concurrency, timing issues, can be isolated when looking at the Matlab/Simulink platform only, while their effects can be investigated by considering the
@@ -103,3 +105,7 @@ To complete the procedure, Matlab has to be restarted.
 ```
 IP_OF_THE_LINUX_MACHINE (where Gazebo is hosted) NAME_OF_THE_LINUX_MACHINE
 ```
+
+## Contributors
+
+* [Giuseppe Silano](https://github.com/gsilano)
