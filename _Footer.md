@@ -1,1 +1,0 @@
-The wiki is the response an open question exposed in a recent issues #487 on RotorS.
