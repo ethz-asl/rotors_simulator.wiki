@@ -2,7 +2,7 @@ This is a basic installation setup, including the `indigo`-version of Gazebo (2.
 
 1. Install and initialize ROS indigo desktop full, additional ROS packages, catkin-tools, and wstool:
 
-  ```
+  ```bash
   $ sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu `lsb_release -sc` main" > /etc/apt/sources.list.d/ros-latest.list'
   $ wget http://packages.ros.org/ros.key -O - | sudo apt-key add -
   $ sudo apt-get update
@@ -24,7 +24,7 @@ This is a basic installation setup, including the `indigo`-version of Gazebo (2.
   > **Note** for setups with multiple workspaces please refer to the official documentation at http://docs.ros.org/independent/api/rosinstall/html/ by replacing `rosws` by `wstool`.
 3. Get the simulator and additional dependencies
 
-  ```
+  ```bash
   $ cd ~/catkin_ws/src
   $ git clone git@github.com:ethz-asl/rotors_simulator.git
   $ git clone git@github.com:ethz-asl/mav_comm.git
@@ -32,16 +32,16 @@ This is a basic installation setup, including the `indigo`-version of Gazebo (2.
   $ git clone git@github.com:catkin/catkin_simple.git
   ```
   > **Note** if you want to use `wstool` you can replace the above commands with
-    ```
+    ```bash
     wstool set --git local_repo_name git@github.com:organization/repo_name.git
     ```
     and then do
-    ```
+    ```bash
     wstool update
     ```
 4. Build your workspace with `python_catkin_tools` (therefore you need `python_catkin_tools`)
 
-  ```
+  ```bash
   $ cd ~/catkin_ws/
   $ catkin init  # If you haven't done this before.
   $ catkin build
@@ -49,7 +49,7 @@ This is a basic installation setup, including the `indigo`-version of Gazebo (2.
 
 5. Add sourcing to your `.bashrc` file
 
-  ```
+  ```bash
   $ echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
   $ source ~/.bashrc
   ```
