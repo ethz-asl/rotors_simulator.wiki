@@ -7,6 +7,8 @@ This is a basic installation setup, including the `indigo`-version of Gazebo (2.
   $ wget http://packages.ros.org/ros.key -O - | sudo apt-key add -
   $ sudo apt-get update
   $ sudo apt-get install ros-indigo-desktop-full ros-indigo-joy ros-indigo-octomap-ros python-wstool python-catkin-tools protobuf-compiler
+  # If you're using the mavros you also need
+  $ sudo apt-get install libgeographic-dev ros-indigo-geographic-msgs
   $ sudo rosdep init
   $ rosdep update
   $ source /opt/ros/indigo/setup.bash
