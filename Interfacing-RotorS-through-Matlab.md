@@ -1,16 +1,16 @@
 # RotorS and Matlab
 
 This wiki section explains how to to use the MathWorks Robotics System Toolbox (RST) to build-up a Software-in-the-loop (SITL) architecture in which Simulink schemes of control loops (defined in earlier designing phase) are reused and interfaced to Gazebo in order to simulate the detailed aircraft physical model.
-The wiki pages is extracted from the ROS package [**CrazyS**](https://github.com/gsilano/CrazyS): an extension of RotorS, aimed to modeling, developing and integrating the **Crazyflie 2.0**. The entire procedure is completely indipendent by the use case, but CrazyS has been used to save time in the writing.
+The wiki pages are extracted from the ROS package [**CrazyS**](https://github.com/gsilano/CrazyS): an extension of RotorS, aimed to model, developing and integrating the **Crazyflie 2.0**. The entire procedure is completely independent of the use case, but CrazyS has been used to save time in the writing.
 
-The wiki page is the results an open issue [#487](https://github.com/ethz-asl/rotors_simulator/issues/487).
+The wiki page is the result of an open issue [#487](https://github.com/ethz-asl/rotors_simulator/issues/487).
 
 ## Motivations
 
 The SITL infrastructure allows in a few steps to compare the results obtained from the interaction between Simulink schemes (controller) and Gazebo (physics) with the outcomes of the system completely implemented in Matlab/Simulink (both physical model and controller). In this way, implementation details like controller discretization, concurrency, timing issues, can be isolated when looking at the Matlab/Simulink platform only, while their effects can be investigated by considering the
 Simulink and Gazebo simulations. 
 
-Therefore, the RST allows in an easy way to test and verify the behavior of the flight control system, by comparing and evaluating different control strategies, making possible to come back easily to the control design phase (whose output are usually the Simulink schemes) before implementing the ROS code. Such approach saves time in the development of possible problematic code and fulfills requirements of modern embedded systems development based on the well-known V-cycle.
+Therefore, the RST allows in an easy way to test and verify the behavior of the flight control system, by comparing and evaluating different control strategies, making it possible to come back easily to the control design phase (whose output is usually the Simulink schemes) before implementing the ROS code. Such an approach saves time in the development of possible problematic code and fulfills requirements of modern embedded systems development based on the well-known V-cycle.
 
 The entire process (described in this page) has been tested with the 2017b release of Matlab, but it is compatible with any Matlab release successive to 2015a. The code (available in Section [Example Controller](#Examples-Controller) is specific for CrazyS, but it can be easily and quickly customized to work with any aircraft in the simulation framework.
 
@@ -18,7 +18,7 @@ The entire process (described in this page) has been tested with the 2017b relea
 
 As described in [[1]](https://it.mathworks.com/products/robotics.html), the MathWorks Robotics System Toolbox™ provides algorithms and hardware connectivity for developing autonomous robotics applications for aerial and ground vehicles, manipulators, and humanoid robots.
 
-The system toolbox provides an interface between MATLAB® and Simulink® and the Robot Operating System (ROS) that enables to test and verify applications on ROS-enabled robots and robot simulators such as Gazebo. It includes examples showing how to work with virtual robots in Gazebo and with actual ROS-enabled robots.
+The system toolbox provides an interface between MATLAB® and Simulink® and the Robot Operating System (ROS) that enables us to test and verify applications on ROS-enabled robots and robot simulators such as Gazebo. It includes examples showing how to work with virtual robots in Gazebo and with actual ROS-enabled robots.
 
 Therefore, the Simulink schemes employed during the simulation can be easily transformed making them compatible with RTS blocks. Starting from that schemes (the download link is reported in the Section [Example Controller](#Examples-Controller), the feedback loops are replaced by RST blocks implementing the publish/subscribe paradigm dealing with ROS topics, as depicted in Figure 1 and described in [[2]](https://it.mathworks.com/help/robotics/examples/feedback-control-of-a-ros-enabled-robot.html). Instead, the robot dynamics (the Crazyflie in the case of study) is provided by Gazebo (when simulating the robots in a virtual reality environment) or the real platform.
 
@@ -31,14 +31,13 @@ Therefore, the physical model, that was present in the Simulink scheme when simu
 
 ### ROS Integration
 
-Robotics System Toolbox supports ```C++``` code generation, enabling to generate a ROS node from a Simulink scheme and 
-automatically deploy it to a ROS network. Furthermore, the support for Simulink external mode lets view signals and change parameters while the deployed model is running.
+Robotics System Toolbox supports ```C++``` code generation, enabling to generate a ROS node from a Simulink scheme and automatically deploy it to a ROS network. Furthermore, the support for Simulink external mode lets view signals and change parameters while the deployed model is running.
 
 Although RST is available from the 2015a release of Matlab, it does not support all types of ROS messages, such as ```mav msgs/Actuators``` (employed in CrazyS to send the propellers angular velocities to the Gazebo physics engine). The issue can be partially overcome by installing a suitable add-ons ```roboticsAddons```, hosted on the
 MathWorks [add-ons explore](https://it.mathworks.com/help/robotics/ug/install-robotics-system-toolbox-support-packages.html), and by [creating the custom messages](https://it.mathworks.com/help/robotics/ug/create-custom-messages-from-ros-package.html) starting from the properly [ROS package](https://github.com/gsilano/CrazyS/wiki/files/customMessages.rar). Indeed, the toolbox supports the forwarding of custom messages only via Matlab scripts. Therefore, the Simulink schemes have to be adapted and integrated with Matlab scripts for exchanging data and commands with ROS and Gazebo, as shown in the files described in Section [Examples Controller](#Examples-Controller).
 
 
-## Data exchanging from Matlab to Gazebo and viceversa
+## Data exchanging from Matlab to Gazebo and vice-versa
 
 As shown in this [video](https://youtu.be/ZPyMnu7A11s), the communication between Simulink and Gazebo needs to be synchronized via Gazebo services (```unpause``` and ```pause physics```) that run and stop the simulation so to avoid data losses and system instabilities. When the scheme runs in synchronization mode, the client (Matlab) is in charge of deciding when the next step should be triggered by making the server (Gazebo) advance the simulation. In this way, it is avoided any possible synchronization/communication issue arising from a real implementation of a cyber-physical system. When the control strategy is sufficiently investigated and verified, all implementation issues can be modeled and/or taken into account thus removing the artificial synchronization and proceeding with the coding for implementing the control strategy on middleware like ROS or even on a real-time operating system (OS).
 
@@ -72,6 +71,8 @@ Below the launch code (specifically the ```crazyflie_without_controller.launch``
 ## Examples Controller
 
 [Here](https://github.com/gsilano/CrazyS/wiki/files/RoboticsSystemToolboxExampleFile.rar) there is an example file showing how to use the Robotics System Toolbox to control the propellers angular velocity of a generic aircraft described in RotorS. Instead, [here](https://github.com/gsilano/CrazyS/wiki/files/CrazyflieController_RST.rar) the scheme employed to interface Matlab/Simulink with Gazebo and to control the drone dynamics in the hovering example.
+
+> Note: as suggested in [#19](https://github.com/gsilano/CrazyS/issues/19), the above file has some bugs and typos fixed [in this version](https://github.com/gsilano/CrazyS/wiki/files/CrazyflieController_RST.zip).
 
 ## Tips and tricks when using Windows
 
@@ -109,3 +110,4 @@ IP_OF_THE_LINUX_MACHINE (where Gazebo is hosted) NAME_OF_THE_LINUX_MACHINE
 ## Contributors
 
 * [Giuseppe Silano](https://github.com/gsilano)
+* [Antonio Bono](https://github.com/antbono)
