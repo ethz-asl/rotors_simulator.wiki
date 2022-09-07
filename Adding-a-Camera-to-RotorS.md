@@ -30,4 +30,5 @@ Defined in component_snippets.xacro
 
       <box size="0.05 0.05 0.02" />
       <origin xyz="0 0 ${-arm_length/4}" rpy="0 ${pi/2} 0" />
+   </xacro:camera_macro>
 ```
